@@ -2110,6 +2110,7 @@ function fcTab(){const T=[[ME,0],...(function w(id,dep){return reportsOf(id).fla
 // 9. visit planning: today's route from the office, accounts not visited in N days
 const HQ={name:'Kalandra office, Jakarta Selatan',lat:-6.2297,lng:106.8295};
 [[16,'ct32','11:00','On-site: IT security questionnaire walkthrough'],[0,'ct1','14:45','Site check before tomorrow’s demo: outlet network']].forEach(([id,k,t,title])=>{const d=deal(id),C=co(d.co);addAct({kind:'visit',title,date:P('2026-12-10',t),dealId:id,companyId:d.co,contactIds:[k],ownerId:ME,done:false,location:{name:`${C.name} office, ${C.city}`,lat:C.lat,lng:C.lng}})});
+[['PT Duta Finance','2026-09-29','Branch visit: loan process walkthrough'],['PT Sentosa Retail','2026-08-14','Store visit: cashier and stock flow']].forEach(([n,d,title])=>{const C=accountsOf(ME).find(c=>c.name===n);addAct({kind:'visit',title,date:P(d,'10:00'),companyId:C.id,outcome:'Completed',location:{name:`${C.name} office, ${C.city}`,lat:C.lat,lng:C.lng}})});
 ACTIVITIES.sort((a,b)=>a.date-b.date);
 st.nv=60;
 function visitsView(){

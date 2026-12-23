@@ -286,6 +286,7 @@ const drawerOpen=()=>!$('#drawer').hidden;
  // 9 visits
  await page('Visits');ok($('#title').textContent==='Visits'&&$$('#view .stop').length>=4&&/km|\d+ m/.test($('#view').textContent),"today's visits route with stops and distances");
  click($('[data-nv="30"]'));ok($('[data-nv="30"]').getAttribute('aria-pressed')==='true'&&/not visited in 30 days/.test($('#view').textContent),'N days switch');
+ const nvN=n=>{click($(`[data-nv="${n}"]`));return +$('#nvis').textContent.match(/(\d+) accounts?/)[1]};ok(nvN(30)>nvN(60)&&nvN(60)>nvN(90)&&nvN(90)>0,'visits: 30, 60 and 90 days give different lists');click($('[data-nv="30"]'));
  const pv=$('[data-planv]');const pco=pv.dataset.planv;click(pv);ok(/planned for/.test($('#toast').textContent)&&!$(`[data-planv="${pco}"]`),'plan visit from not-visited list');
  // 13 offline sync queue
  click($('#netBtn'));click($('#net [data-net]'));ok(/Offline/.test($('#netBtn').textContent),'go offline from status');
