@@ -527,7 +527,7 @@ const drawerOpen=()=>!$('#drawer').hidden;
  const small=[...html.matchAll(/font-size:(\d+)px/g)].filter(m=>+m[1]<12);ok(!small.length,'no font-size under 12px');
  ok(!/fetch\(|XMLHttpRequest|<script src|<link[^>]+href="http/.test(html),'no network calls');
  { const L=sel=>d.querySelector(sel+' svg.logo[role=img][aria-label=SalesCRM] use[href="#rc-logo"]');const sym=d.querySelector('#rc-logo');
-   ok(!!sym&&/SalesCRM/.test(sym.textContent)&&!!d.querySelector('#rc-mark path[stroke="#53A6A2"]'),'logo: SVG sprite present (mark + wordmark)');
+   ok(!!sym&&/SalesCRM/.test(sym.textContent)&&!!d.querySelector('#rc-mark path[stroke="#f58020"]'),'logo: SVG sprite present (mark + wordmark)');
    ok(!!L('aside')&&!!L('#signin .brand')&&!!L('#form'),'logo: SVG logo in sidebar + sign-in');
    const fi=d.querySelector('link[rel=icon]');ok(!!fi&&/^data:image\/svg\+xml,/.test(fi.getAttribute('href')),'favicon: inline SVG data URI'); }
  { // Round 3.4: synced email + meetings
