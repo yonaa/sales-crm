@@ -244,7 +244,8 @@ tr[data-mrow],tr[data-crow]{cursor:pointer}tr[data-mrow]:hover td,tr[data-crow]:
 .mbox #mClose{position:absolute;top:10px;right:10px}
 .ph,.fab{display:none}
 .sheet{position:fixed;inset:0;z-index:12;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}.sheetp{width:100%;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--raised);border-radius:15px 15px 0 0;border-top:1px solid var(--line2);padding:8px 8px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:2px}
-#app:has(.sheet:not([hidden])) .fab{display:none}
+#app:has(.sheet:not([hidden])) .fab,#app:has(#newForm) .fab{display:none}
+@media(min-width:701px) and (max-width:1360px){.me .who{display:none}}
 .link:disabled{color:var(--muted);cursor:default}
 .gs{position:relative}#gsPop{top:50px;left:0;width:max(100%,400px);max-height:70vh;overflow:auto}
 .gso{min-height:52px;padding:6px 14px}.gso.on{background:var(--asoft)}
@@ -1365,7 +1366,7 @@ function newLead(){
 }
 function submitLead(f){
  const v=Object.fromEntries(new FormData(f)),errs={};
- for(const k of['name','co','pic'])if(!v[k].trim())errs[k]='Enter the '+NF.find(x=>x[0]===k)[1].toLowerCase()+'.';
+ for(const k of['name','co','pic'])if(!v[k].trim())errs[k]='Enter the '+NF.find(x=>x[0]===k)[1].toLowerCase().replace('pic','PIC')+'.';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()))errs.email='Enter a valid email, like name@company.co.id.';
  if(!/^\+?[\d\s-]{8,18}$/.test(v.phone.trim()))errs.phone='Enter a phone number with 8 to 15 digits.';
  if(!(+v.val>0))errs.val='Enter a value above 0, in Rp million.';
